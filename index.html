@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qr-vitrine · un QR code « horaires & contact » pour votre commerce</title>
+  <meta name="description" content="Créez gratuitement un QR code qui affiche vos horaires, votre téléphone et votre itinéraire. Sans compte, sans abonnement, sans serveur.">
+  <link rel="stylesheet" href="css/editeur.css">
+</head>
+<body>
+  <header class="top">
+    <h1>qr<span>-vitrine</span></h1>
+    <p>Vos horaires et votre contact dans un QR code. Gratuit, sans compte, rien n'est stocké.</p>
+  </header>
+
+  <div class="grille">
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>Votre commerce</legend>
+        <label>Nom <input name="n" required maxlength="60" placeholder="Boulangerie La Mie Maligne"></label>
+        <label>Activité / accroche <input name="t" maxlength="80" placeholder="Pains au levain et viennoiseries maison"></label>
+        <label>Téléphone <input name="p" type="tel" maxlength="20" placeholder="02 00 00 00 00"></label>
+        <label>Adresse <input name="a" maxlength="120" placeholder="7 quai des Ancres, Port-Malin"></label>
+        <div class="deux">
+          <label>Instagram <input name="i" maxlength="40" placeholder="@mon-commerce-fictif"></label>
+          <label>Site web <input name="w" maxlength="80" placeholder="exemple.fr"></label>
+        </div>
+        <label>Couleur
+          <select name="c">
+            <option value="corail">Corail</option><option value="ocean">Océan</option>
+            <option value="sapin">Sapin</option><option value="bordeaux">Bordeaux</option>
+            <option value="ardoise">Ardoise</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Horaires</legend>
+        <p class="aide">Ex. : <code>9h-12h30, 14h-19h</code>. Laissez vide si fermé.</p>
+        <div id="jours"></div>
+        <button type="button" id="copier-lundi" class="lien">Copier les horaires du lundi sur mardi → samedi</button>
+        <label>Note (facultatif) <input name="x" maxlength="100" placeholder="Fermé les jours fériés"></label>
+      </fieldset>
+    </form>
+
+    <aside class="apercu" aria-live="polite">
+      <div class="qr-bloc">
+        <div id="qr" role="img" aria-label="QR code de votre page"></div>
+        <div class="boutons">
+          <button type="button" id="dl">Télécharger le QR (PNG)</button>
+          <button type="button" id="affiche">Imprimer l'affiche</button>
+          <button type="button" id="copier">Copier le lien</button>
+          <a id="ouvrir" target="_blank" rel="noopener">Ouvrir la page ↗</a>
+        </div>
+        <p class="aide" id="info"></p>
+      </div>
+      <div class="tel"><iframe id="vue" title="Aperçu de la page sur téléphone"></iframe></div>
+    </aside>
+  </div>
+
+  <section class="poster" id="poster" aria-hidden="true">
+    <h2 id="poster-nom"></h2>
+    <p class="poster-acc">Horaires, téléphone, itinéraire</p>
+    <div id="poster-qr"></div>
+    <p class="poster-cta">Scannez-moi avec l'appareil photo</p>
+  </section>
+
+  <footer class="pied">
+    Outil open source par <a href="https://github.com/octomalin">Octomalin</a> · <a href="https://github.com/octomalin/qr-vitrine">code source</a> · licence MIT
+  </footer>
+
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>

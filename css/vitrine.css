@@ -1,0 +1,25 @@
+:root { --couleur: #E0502F; --texte: #1d2430; --doux: #5b6576; --fond: #f6f4ef; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.5; }
+.carte { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 24px; }
+header { background: var(--couleur); color: #fff; padding: 40px 24px 28px; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; }
+.sous { margin: 6px 0 16px; opacity: .9; }
+.statut { display: inline-block; margin: 0; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .95rem; background: #fff; }
+.statut.ouvert { color: #13734f; }
+.statut.ouvert::before { content: "● "; }
+.statut.ferme { color: #a23a1e; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 20px 20px 4px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; white-space: nowrap; padding: 13px 8px; font-size: .95rem; border-radius: 14px; border: 2px solid var(--couleur); color: var(--couleur); font-weight: 600; text-decoration: none; }
+.btn:first-child { background: var(--couleur); color: #fff; }
+.btn:focus-visible { outline: 3px solid #2EC4B6; outline-offset: 2px; }
+section { padding: 8px 24px; }
+h2 { font-size: 1.05rem; margin: 18px 0 8px; color: var(--doux); text-transform: uppercase; letter-spacing: .06em; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 0; border-bottom: 1px solid #eee; font-weight: 400; }
+td { text-align: right; }
+tr.auj th, tr.auj td { font-weight: 700; color: var(--couleur); }
+.note { color: var(--doux); font-size: .9rem; }
+.vide { padding: 48px 24px; }
+.credit { text-align: center; font-size: .8rem; color: var(--doux); padding: 16px; }
+.credit a { color: inherit; }

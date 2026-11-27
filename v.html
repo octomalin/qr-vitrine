@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Horaires et contact</title>
+  <link rel="stylesheet" href="css/vitrine.css">
+</head>
+<body>
+  <main class="carte" id="carte" hidden>
+    <header>
+      <h1 id="nom"></h1>
+      <p class="sous" id="sous"></p>
+      <p class="statut" id="statut"></p>
+    </header>
+    <nav class="actions" id="actions" aria-label="Actions rapides"></nav>
+    <section aria-labelledby="t-horaires">
+      <h2 id="t-horaires">Horaires</h2>
+      <table id="horaires"></table>
+      <p class="note" id="note"></p>
+    </section>
+    <section id="bloc-adresse" aria-labelledby="t-adresse">
+      <h2 id="t-adresse">Adresse</h2>
+      <p id="adresse"></p>
+    </section>
+  </main>
+  <main class="carte vide" id="vide" hidden>
+    <h1>Page introuvable</h1>
+    <p>Ce lien ne contient pas d'informations. Scannez à nouveau le QR code du commerce.</p>
+  </main>
+  <footer class="credit">Page créée gratuitement avec <a href="https://github.com/octomalin/qr-vitrine">qr-vitrine</a></footer>
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>
